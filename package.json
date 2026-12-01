@@ -1,0 +1,10 @@
+{
+  "name": "project-pane",
+  "private": true,
+  "description": "Window-cleaning platform for Ontario — monorepo root (see docs/README.md)",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {}
+}

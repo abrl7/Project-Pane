@@ -1,0 +1,16 @@
+# Which folders contain workspace packages (ADR-0002).
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# --- Install settings (pnpm reads these here, not from .npmrc) ---
+
+# Fail install if the running Node version doesn't satisfy root "engines".
+engineStrict: true
+
+# `pnpm add` writes exact versions (no ^ranges): upgrades become deliberate, reviewable PRs.
+saveExact: true
+
+# Supply-chain defence (OWASP A06/A08): refuse package versions published less than
+# 7 days ago. Most malicious releases are detected and unpublished within hours/days.
+minimumReleaseAge: 10080 # minutes
