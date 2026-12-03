@@ -1,0 +1,28 @@
+{
+  "name": "@pane/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Design system. Just-in-time package: ships TypeScript source; the app compiles it.",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./button": "./src/button.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@pane/config": "workspace:*",
+    "@types/react": "19.3.3",
+    "eslint": "9.39.5",
+    "react": "19.3.1",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}

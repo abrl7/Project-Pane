@@ -14,18 +14,19 @@ these documents tell you **why** it is built that way, **how** the parts fit tog
 All documentation lives **in the same Git repository as the code**, written in Markdown, with
 diagrams written as text (Mermaid). That gives us:
 
-| Benefit | Why it matters |
-|---|---|
-| Versioned with the code | You can see what the architecture looked like at any commit. |
-| Reviewed in pull requests | A PR that changes the booking flow should also update the booking diagram. |
-| Diagrams are diffable | Mermaid is text, so changes show up line-by-line in Git. No lost `.png` files. |
-| Renders on GitHub | GitHub renders Markdown and Mermaid automatically. |
+| Benefit                   | Why it matters                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| Versioned with the code   | You can see what the architecture looked like at any commit.                   |
+| Reviewed in pull requests | A PR that changes the booking flow should also update the booking diagram.     |
+| Diagrams are diffable     | Mermaid is text, so changes show up line-by-line in Git. No lost `.png` files. |
+| Renders on GitHub         | GitHub renders Markdown and Mermaid automatically.                             |
 
 **Rule of thumb:** if a PR changes behaviour that a doc describes, the PR updates the doc.
 Put "Docs updated?" in the PR template checklist.
 
 ### Tools
-- **VS Code** + extension *Markdown Preview Mermaid Support* — live preview of diagrams.
+
+- **VS Code** + extension _Markdown Preview Mermaid Support_ — live preview of diagrams.
 - **Mermaid Live Editor** (mermaid.live) — quick sketching.
 - `npx @mermaid-js/mermaid-cli -i file.mmd -o file.svg` — export diagrams for reports/papers.
 
@@ -64,14 +65,14 @@ docs/
 
 ## 3. Which document do I write, and when?
 
-| Situation | Write | Size |
-|---|---|---|
-| We made a choice that is hard or costly to reverse (database, auth approach, hosting) | **ADR** | 1 page |
-| We're about to build a non-trivial feature (booking, payments, auth) | **Design doc / RFC** | 2–5 pages |
-| A new requirement or rule appears ("crews can't work above 3 storeys without rope certification") | Update **SRS** | a few lines |
-| The structure of the system changed | Update the relevant **diagram** | — |
-| You learned something, hit a bug, measured something | **Engineering journal** entry | 5–15 lines |
-| A phase is finished, or you have results worth sharing | **Technical report** (later, a paper) | 5–15 pages |
+| Situation                                                                                         | Write                                 | Size        |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------- | ----------- |
+| We made a choice that is hard or costly to reverse (database, auth approach, hosting)             | **ADR**                               | 1 page      |
+| We're about to build a non-trivial feature (booking, payments, auth)                              | **Design doc / RFC**                  | 2–5 pages   |
+| A new requirement or rule appears ("crews can't work above 3 storeys without rope certification") | Update **SRS**                        | a few lines |
+| The structure of the system changed                                                               | Update the relevant **diagram**       | —           |
+| You learned something, hit a bug, measured something                                              | **Engineering journal** entry         | 5–15 lines  |
+| A phase is finished, or you have results worth sharing                                            | **Technical report** (later, a paper) | 5–15 pages  |
 
 The flow over a feature's life:
 
@@ -89,13 +90,13 @@ Both are diagramming conventions. Use them at different zoom levels.
   and how they talk. It is the modern industry standard for system overviews.
 - **UML** is for **detail and behaviour**. Of its 14 diagram types, five cover ~90% of real use:
 
-| UML diagram | Answers | Our file |
-|---|---|---|
-| Use case | Who uses the system and for what? | `use-cases.md` |
-| Class | What are the entities and how are they related? | `domain-model.md` |
-| Sequence | In what order do components talk during one flow? | `sequence-quote-request.md` |
-| State machine | What states can an object be in, and what moves it between them? | `state-job.md` |
-| Activity | What is the business process, including decisions and parallel steps? | `activity-booking.md` |
+| UML diagram   | Answers                                                               | Our file                    |
+| ------------- | --------------------------------------------------------------------- | --------------------------- |
+| Use case      | Who uses the system and for what?                                     | `use-cases.md`              |
+| Class         | What are the entities and how are they related?                       | `domain-model.md`           |
+| Sequence      | In what order do components talk during one flow?                     | `sequence-quote-request.md` |
+| State machine | What states can an object be in, and what moves it between them?      | `state-job.md`              |
+| Activity      | What is the business process, including decisions and parallel steps? | `activity-booking.md`       |
 
 Interview tip: being able to draw a context diagram, a domain model and one sequence diagram
 on a whiteboard for any system you built is exactly what system-design interviews test.

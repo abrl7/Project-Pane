@@ -151,12 +151,14 @@ classDiagram
 ```
 
 ## How to read it
+
 - `"1" -- "*"`: one-to-many. `*--` (filled diamond) is **composition**: line items and photos
   can't exist without their quote/job, so deleting the parent deletes them.
 - `-->` shows the direction we usually navigate.
 - `+field: type` — attributes. `Money` is a value type (integer cents + currency), never a float.
 
 ## Design notes
+
 - **Organization + Membership instead of `user.role`.** A homeowner is an organisation of one;
   a property-management company has many users with different roles. This one decision makes
   B2C and B2B work with the same model, and it's the foundation for multi-tenancy later.
@@ -172,6 +174,7 @@ classDiagram
 - **AuditLog** records who did what — needed for refunds, disputes and security investigations.
 
 ## Exercise
+
 Turn this into a physical schema (tables, primary/foreign keys, indexes, constraints) in
 `packages/db`. Questions to answer in a design doc: which columns need indexes? How do you stop
 two jobs overlapping for the same crew? (Hint: Postgres exclusion constraint on a time range.)

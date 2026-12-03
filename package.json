@@ -1,0 +1,25 @@
+{
+  "name": "project-pane",
+  "private": true,
+  "description": "Window-cleaning platform for Ontario — monorepo root (see docs/README.md)",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@pane/config": "workspace:*",
+    "eslint": "9.39.5",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3"
+  },
+  "prettier": "@pane/config/prettier"
+}

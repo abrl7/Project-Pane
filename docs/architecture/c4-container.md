@@ -1,6 +1,6 @@
 # C4 Level 2 — Containers
 
-A *container* in C4 is anything that runs or stores data separately: a web app, a database,
+A _container_ in C4 is anything that runs or stores data separately: a web app, a database,
 a background worker. (Not the same thing as a Docker container, though it often maps to one.)
 
 ```mermaid
@@ -46,18 +46,20 @@ flowchart TB
 ```
 
 ## How to read it
+
 - Cylinders are data stores; rectangles run code.
 - Labels in `[brackets]` are the technology.
 - Phase tags show when a container is introduced. **Phase 1 is only the Web App + Database**
   (and maybe not even the database — the quote form can start by just sending an email).
 
 ## Design notes
+
 - **Start with two boxes, not seven.** The diagram shows the target so we design toward it,
   but each box is added only when a real need appears. That's the "evolutionary architecture"
   lesson.
 - **Why a background worker?** Sending email or processing a Stripe webhook inside a user's
   request makes the request slow and fragile. Queue it, return fast, retry on failure.
-- **Webhooks come *in* from Stripe.** They must be verified with Stripe's signature and handled
+- **Webhooks come _in_ from Stripe.** They must be verified with Stripe's signature and handled
   **idempotently** — Stripe may deliver the same event more than once.
 - **Photos never pass through the web server.** The browser uploads straight to storage with
   a short-lived presigned URL. Saves bandwidth, scales better.
