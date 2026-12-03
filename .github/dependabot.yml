@@ -1,0 +1,16 @@
+# Opens PRs to update dependencies. Pinned SHAs and exact versions are only safe if
+# something keeps them current; this is that something.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 } # same 7-day rule as pnpm's minimumReleaseAge
+    groups:
+      actions: { patterns: ["*"] }
+
+  - package-ecosystem: npm # Dependabot handles pnpm workspaces under "npm"
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 5
