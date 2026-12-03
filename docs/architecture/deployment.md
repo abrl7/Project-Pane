@@ -64,10 +64,12 @@ flowchart TB
 ```
 
 ## How to read it
+
 - Boxes inside **private subnets** have no public IP — only the load balancer can reach them.
 - Dotted lines are supporting services, not the main request path.
 
 ## Design notes
+
 - **Phase 1 optimises for speed and cost**: no servers to manage, preview deploy per PR.
 - **The AWS design is a learning target**, built with infrastructure-as-code (Terraform or CDK)
   so the whole environment can be recreated from Git.

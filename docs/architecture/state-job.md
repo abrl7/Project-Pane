@@ -30,11 +30,13 @@ stateDiagram-v2
 ```
 
 ## How to read it
+
 - Rounded boxes are **states**; arrows are **transitions**, labelled with the event or condition
   that triggers them. `[*]` is start/end.
 - If there's no arrow between two states, that transition is **illegal**.
 
 ## Design notes
+
 - **Encode this in code, not in scattered `if` statements.** One function
   `transition(job, event, actor)` checks the current state, the event, and whether the actor is
   allowed to trigger it, then writes the new state **and an audit log entry** in one transaction.

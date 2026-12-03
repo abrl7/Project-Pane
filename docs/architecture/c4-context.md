@@ -37,11 +37,13 @@ flowchart TB
 ```
 
 ## How to read it
+
 - **Dark blue** = people, **blue** = our system, **grey** = systems we don't own.
 - Arrows show the main purpose of each interaction, not every API call.
 - At this level our whole platform is **one box**. We'll open it in the container diagram.
 
 ## Design notes
+
 - Every grey box is a **dependency risk**: if Stripe or the email provider is down, what
   happens? Each integration needs a timeout, retries and a fallback (e.g. queue the email).
 - Every grey box is also a **data processor** that may receive personal data — list them in

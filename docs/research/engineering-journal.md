@@ -6,6 +6,7 @@ Newest entries at the top. Keep each entry short. Use tags so you can search lat
 ---
 
 ## Entry template
+
 ```
 ### YYYY-MM-DD — <title>  #tags
 **Context:** what I was doing
@@ -16,7 +17,8 @@ Newest entries at the top. Keep each entry short. Use tags so you can search lat
 
 ---
 
-### 2026-11-28 — Project kickoff and documentation system  #decision #design
+### 2026-11-28 — Project kickoff and documentation system #decision #design
+
 **Context:** Started Project Pane, a window-cleaning platform for Ontario. Reviewed two competitor
 sites (one commercial GTA company, one small cleaning company) for features and gaps.
 **What I learned:** competitor sites rely on repeated quote CTAs and city landing pages; the

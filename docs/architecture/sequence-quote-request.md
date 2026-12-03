@@ -48,12 +48,14 @@ sequenceDiagram
 ```
 
 ## How to read it
+
 - Time flows **top to bottom**. Solid arrows are calls; dashed arrows are responses.
 - `alt` = if/else, `par` = steps that happen in parallel, `Note` = commentary.
 - `autonumber` gives each message a number you can refer to in reviews ("step 9 should be
   inside a transaction").
 
 ## Design notes — this one flow teaches six skills
+
 1. **Validate twice.** Client validation is for UX; **server validation is for security**. Share
    one Zod schema so the rules can't drift apart.
 2. **Rate limit before expensive work.** Public forms attract bots. Cheap checks (rate limit)

@@ -44,12 +44,14 @@ flowchart TD
 ```
 
 ## How to read it
-- `●` start, `◉` end, diamonds are **decisions**, the dark *fork/join* bars mark parallel work — steps between
+
+- `●` start, `◉` end, diamonds are **decisions**, the dark _fork/join_ bars mark parallel work — steps between
   them run in parallel and all must finish before continuing.
 - Unlike the state diagram (one object's lifecycle), an activity diagram shows a **process**
   that spans several actors and objects.
 
 ## Design notes
+
 - **Two paths in:** self-serve booking for simple homes, human-in-the-loop quotes for complex or
   commercial work. This keeps the system simple where it can be and flexible where it must be.
 - **The rules in the diamonds are business rules** ("≤ 3 storeys", "> $500 needs deposit").

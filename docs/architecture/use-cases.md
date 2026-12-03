@@ -57,25 +57,28 @@ flowchart LR
 ```
 
 ## How to read it
+
 - **Actors** (rounded, with 👤/⚙) are roles, not people. One person can hold several roles.
 - **Use cases** (ovals inside the box) are goals an actor achieves with the system.
 - `«include»`: the base use case **always** needs the included one (booking requires sign-in).
-- `«extend»`: optional extra behaviour (after an instant estimate, a visitor *may* request a
+- `«extend»`: optional extra behaviour (after an instant estimate, a visitor _may_ request a
   formal quote).
 
 ## Design notes — from use cases to authorization
+
 This diagram is the starting point for **role-based access control (RBAC)**:
 
-| Role | Can | Must never |
-|---|---|---|
-| `visitor` (anonymous) | read public pages, submit quote request (rate-limited) | read any customer data |
-| `customer` | read/update **own** properties, quotes, jobs, invoices | see other customers' data |
-| `property_manager` | everything a customer can, for buildings in **their organisation** | see other organisations |
-| `crew` | read jobs **assigned to them**, update status, upload photos | see prices, payments, other crews' jobs |
-| `admin` | all operations within their **city/company** | bypass the audit log |
+| Role                  | Can                                                                | Must never                              |
+| --------------------- | ------------------------------------------------------------------ | --------------------------------------- |
+| `visitor` (anonymous) | read public pages, submit quote request (rate-limited)             | read any customer data                  |
+| `customer`            | read/update **own** properties, quotes, jobs, invoices             | see other customers' data               |
+| `property_manager`    | everything a customer can, for buildings in **their organisation** | see other organisations                 |
+| `crew`                | read jobs **assigned to them**, update status, upload photos       | see prices, payments, other crews' jobs |
+| `admin`               | all operations within their **city/company**                       | bypass the audit log                    |
 
 Two lessons hidden here:
+
 1. **Role checks aren't enough** — "customer can read jobs" must become "customer can read jobs
-   *where job.customerId = me*". Missing that ownership check is the #1 real-world access bug
+   _where job.customerId = me_". Missing that ownership check is the #1 real-world access bug
    (OWASP: Broken Access Control / IDOR).
-2. **Crews shouldn't see prices.** Authorization is also about *fields*, not just records.
+2. **Crews shouldn't see prices.** Authorization is also about _fields_, not just records.
