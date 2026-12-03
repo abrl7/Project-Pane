@@ -21,6 +21,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Don't advertise the framework in an `X-Powered-By` header.
   poweredByHeader: false,
+  // @pane/ui ships TypeScript source (just-in-time package); Next compiles it with the app.
+  transpilePackages: ["@pane/ui"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
